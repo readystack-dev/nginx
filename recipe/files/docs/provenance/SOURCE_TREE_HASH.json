@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "nginx",
+  "repo": "https://github.com/nginx/nginx",
+  "ref": "release-1.31.10",
+  "commit": "6c42faed5ed3b296074dfe59dea3d9312118702f",
+  "tree_listing_sha256": "30b1e300a9859801916b2aef8707f40ed7d489117582f461334f09b10c4b9190",
+  "file_count": 544
+}

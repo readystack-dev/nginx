@@ -1,0 +1,17 @@
+{
+  "schema": "kitforge.custody_inputs.v1",
+  "slug": "nginx",
+  "repo": "https://github.com/nginx/nginx",
+  "ref": "release-1.31.10",
+  "commit": "6c42faed5ed3b296074dfe59dea3d9312118702f",
+  "edition": "CE",
+  "ce_audit": {
+    "ce_only": true,
+    "ee_dirs_found": [],
+    "ee_stripped": [],
+    "allowlisted_benign_paths": [],
+    "method": "top-3-level dir scan, .git excluded, precise EE name match, strategy allowlist applied",
+    "note": "EE forks are separate products \u2014 never packaged. CE-only is pillar #1. allowlisted_benign_paths are OSS-repo artifacts named 'enterprise', NOT EE code.",
+    "rechecked_at": "package_archive"
+  }
+}

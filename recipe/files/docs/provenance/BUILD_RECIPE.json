@@ -1,0 +1,73 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "nginx",
+  "image": "readystack/nginx:1.31.10-CE-ubuntu24.04-r1",
+  "build_method": "source-rebuild-c",
+  "source": {
+    "repo": "https://github.com/nginx/nginx",
+    "ref": "release-1.31.10",
+    "build_system": "configure-make",
+    "builder_image": "ubuntu:24.04",
+    "build_packages": [
+      "build-essential",
+      "pkg-config",
+      "libssl-dev",
+      "libpcre2-dev",
+      "zlib1g-dev",
+      "ca-certificates"
+    ],
+    "build_env": {},
+    "configure": "./auto/configure",
+    "build_cmds": [
+      "./auto/configure --prefix=/opt/nginx --sbin-path=/opt/nginx/sbin/nginx --modules-path=/opt/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=stderr --http-log-path=/dev/stdout --pid-path=/tmp/nginx.pid --lock-path=/tmp/nginx.lock --http-client-body-temp-path=/tmp/client_temp --http-proxy-temp-path=/tmp/proxy_temp --http-fastcgi-temp-path=/tmp/fastcgi_temp --http-uwsgi-temp-path=/tmp/uwsgi_temp --http-scgi-temp-path=/tmp/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-http_v3_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-pcre-jit --with-cc-opt='-O2 -fstack-protector-strong -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -Wl,--as-needed -pie'",
+      "make -j\"$(nproc)\"",
+      "make install",
+      "mkdir -p /opt/nginx/conf && cp conf/mime.types conf/fastcgi_params conf/fastcgi.conf conf/scgi_params conf/uwsgi_params conf/koi-utf conf/koi-win conf/win-utf /opt/nginx/conf/"
+    ],
+    "install_prefix": "/opt/nginx",
+    "vendored_deps": false,
+    "_build_note": "auto/configure (git layout) with the nginx.org packaging module set and hardening flags. nginx has NO in-tree third-party deps: PCRE2 (regex, JIT), OpenSSL (ssl/v2/v3, mail_ssl, stream_ssl) and zlib (gzip) are linked from the Ubuntu 24.04 -dev debs vendored as build-debs on the ubuntu:24.04 builder, together with build-essential (gcc 13, make, libc6-dev), so the binary links exactly the libraries the runtime base installs. --with-http_v3_module builds against Ubuntu 24.04's OpenSSL 3.0 through nginx's 'OpenSSL QUIC compatibility' path (auto/lib/openssl/conf tries the OpenSSL QUIC API, then the BoringSSL-like API, then the compat layer). `make install` puts sbin/nginx and html/ under /opt/nginx and the conf files under /etc/nginx (dirname of --conf-path) IN THE BUILD STAGE ONLY -- so the last build_cmd stages the upstream support files from the source conf/ directory into /opt/nginx/conf, which the runtime receives with the prefix COPY. Determinism: no __DATE__/__TIME__ in src or auto; the binary embeds NGX_CONFIGURE (the configure line) and the compiler version string, both fixed by the pinned builder; configure RUNS a few probe programs on the build host (epoll, sendfile/sendfile64, mmap, SysV shm, POSIX semaphores, prctl) whose answers are the same on any current Linux kernel. Default gcc flags include -g (auto/cc/gcc), so DWARF records the /src build path -- identical in the publish build and the customer rebuild (same Dockerfile).",
+    "source_date_epoch": 1795476145,
+    "source_date_epoch_provenance": "the time release 1.31.10-CE-ubuntu24.04-r1 was cut (2026-11-23T23:22:25Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6c42faed5ed3, dated 2026-11-19T16:56:13Z (source.commit_epoch).",
+    "commit": "6c42faed5ed3b296074dfe59dea3d9312118702f",
+    "source_date_epoch_basis": "release-cut",
+    "commit_epoch": 1795107373
+  },
+  "binaries_from_source": null,
+  "runtime_packages": [
+    "base-files",
+    "base-passwd",
+    "ca-certificates",
+    "coreutils",
+    "dash",
+    "gcc-14-base",
+    "libc6",
+    "libcrypt1",
+    "libgcc-s1",
+    "libpcre2-8-0",
+    "libssl3t64",
+    "openssl",
+    "tzdata",
+    "zlib1g"
+  ],
+  "runtime_base": {
+    "kind": "chisel",
+    "shell": true,
+    "tools": [],
+    "slices": [
+      "libssl3t64_libs",
+      "libpcre2-8-0_libs",
+      "zlib1g_libs",
+      "libcrypt1_libs",
+      "libgcc-s1_libs"
+    ],
+    "provides": [
+      "nginx"
+    ],
+    "rootfs_run": [
+      "cp \"$ROOT\"/opt/nginx/conf/* \"$ROOT/etc/nginx/\"",
+      "mkdir -p \"$ROOT/usr/share/nginx\" && cp -R \"$ROOT/opt/nginx/html\" \"$ROOT/usr/share/nginx/html\""
+    ],
+    "packages": "vendored/chisel/packages.tsv"
+  }
+}

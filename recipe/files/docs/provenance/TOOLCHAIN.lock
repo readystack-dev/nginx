@@ -1,0 +1,87 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "10.42-4ubuntu2.2",
+      "package": "libpcre2-8-0",
+      "reason": "UBUNTU-CVE-2026-103111, UBUNTU-CVE-2026-86145, UBUNTU-CVE-2026-89157, UBUNTU-CVE-2026-89161: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.12",
+      "package": "libc6",
+      "reason": "CVE-2026-18374, CVE-2026-84243, CVE-2026-8674, CVE-2026-86805 \u2026: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    }
+  ],
+  "build_method": "source-rebuild-c",
+  "chain_id": 1142,
+  "dep_bumps": [],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "offline_builder"
+    },
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_base": {
+    "kind": "chisel",
+    "provides": [
+      "nginx"
+    ],
+    "rootfs_run": [
+      "cp \"$ROOT\"/opt/nginx/conf/* \"$ROOT/etc/nginx/\"",
+      "mkdir -p \"$ROOT/usr/share/nginx\" && cp -R \"$ROOT/opt/nginx/html\" \"$ROOT/usr/share/nginx/html\""
+    ],
+    "shell": true,
+    "slices": [
+      "libssl3t64_libs",
+      "libpcre2-8-0_libs",
+      "zlib1g_libs",
+      "libcrypt1_libs",
+      "libgcc-s1_libs"
+    ],
+    "tools": []
+  },
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "nginx",
+  "source": {
+    "build_cmds": [
+      "./auto/configure --prefix=/opt/nginx --sbin-path=/opt/nginx/sbin/nginx --modules-path=/opt/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=stderr --http-log-path=/dev/stdout --pid-path=/tmp/nginx.pid --lock-path=/tmp/nginx.lock --http-client-body-temp-path=/tmp/client_temp --http-proxy-temp-path=/tmp/proxy_temp --http-fastcgi-temp-path=/tmp/fastcgi_temp --http-uwsgi-temp-path=/tmp/uwsgi_temp --http-scgi-temp-path=/tmp/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-http_v3_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-pcre-jit --with-cc-opt='-O2 -fstack-protector-strong -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -Wl,--as-needed -pie'",
+      "make -j\"$(nproc)\"",
+      "make install",
+      "mkdir -p /opt/nginx/conf && cp conf/mime.types conf/fastcgi_params conf/fastcgi.conf conf/scgi_params conf/uwsgi_params conf/koi-utf conf/koi-win conf/win-utf /opt/nginx/conf/"
+    ],
+    "build_env": {},
+    "build_packages": [
+      "build-essential",
+      "pkg-config",
+      "libssl-dev",
+      "libpcre2-dev",
+      "zlib1g-dev",
+      "ca-certificates"
+    ],
+    "build_system": "configure-make",
+    "builder_image": "ubuntu:24.04",
+    "commit": "6c42faed5ed3b296074dfe59dea3d9312118702f",
+    "commit_epoch": 1795107373,
+    "configure": "./auto/configure",
+    "install_prefix": "/opt/nginx",
+    "ref": "release-1.31.10",
+    "repo": "https://github.com/nginx/nginx",
+    "source_date_epoch": 1795476145,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release 1.31.10-CE-ubuntu24.04-r1 was cut (2026-11-23T23:22:25Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6c42faed5ed3, dated 2026-11-19T16:56:13Z (source.commit_epoch).",
+    "vendored_deps": false
+  },
+  "version": "1.31.10"
+}
