@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:750c231bf3d56a9fc7c90fa7e184d7d05a806809c3abcaf16f4c93a16bea959b
-config_digest=sha256:4715b21d40687ce13124782996db9e6ee48f9f17a2984c792f5fa7c0b1b5f35d
-tag=readystack/nginx:1.31.10-CE-ubuntu24.04-r1
+image_manifest_digest=sha256:b70c30b6e4408c84bc1459b11d2a9295aa10cdd71a29b2b43b9bd299179e6c96
+config_digest=sha256:800bd22a1912364e772f8b82923174ff6cab41e02411fc1275ad164c08f94a3e
+tag=readystack/nginx:1.31.10-CE-ubuntu24.04-r2
 probe_port=8080
 probe_path=/healthz
 probe_timeout=180

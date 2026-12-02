@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "nginx",
-  "image": "readystack/nginx:1.31.10-CE-ubuntu24.04-r1",
+  "image": "readystack/nginx:1.31.10-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-c",
   "source": {
     "repo": "https://github.com/nginx/nginx",
@@ -27,8 +27,8 @@
     "install_prefix": "/opt/nginx",
     "vendored_deps": false,
     "_build_note": "auto/configure (git layout) with the nginx.org packaging module set and hardening flags. nginx has NO in-tree third-party deps: PCRE2 (regex, JIT), OpenSSL (ssl/v2/v3, mail_ssl, stream_ssl) and zlib (gzip) are linked from the Ubuntu 24.04 -dev debs vendored as build-debs on the ubuntu:24.04 builder, together with build-essential (gcc 13, make, libc6-dev), so the binary links exactly the libraries the runtime base installs. --with-http_v3_module builds against Ubuntu 24.04's OpenSSL 3.0 through nginx's 'OpenSSL QUIC compatibility' path (auto/lib/openssl/conf tries the OpenSSL QUIC API, then the BoringSSL-like API, then the compat layer). `make install` puts sbin/nginx and html/ under /opt/nginx and the conf files under /etc/nginx (dirname of --conf-path) IN THE BUILD STAGE ONLY -- so the last build_cmd stages the upstream support files from the source conf/ directory into /opt/nginx/conf, which the runtime receives with the prefix COPY. Determinism: no __DATE__/__TIME__ in src or auto; the binary embeds NGX_CONFIGURE (the configure line) and the compiler version string, both fixed by the pinned builder; configure RUNS a few probe programs on the build host (epoll, sendfile/sendfile64, mmap, SysV shm, POSIX semaphores, prctl) whose answers are the same on any current Linux kernel. Default gcc flags include -g (auto/cc/gcc), so DWARF records the /src build path -- identical in the publish build and the customer rebuild (same Dockerfile).",
-    "source_date_epoch": 1795476145,
-    "source_date_epoch_provenance": "the time release 1.31.10-CE-ubuntu24.04-r1 was cut (2026-11-23T23:22:25Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6c42faed5ed3, dated 2026-11-19T16:56:13Z (source.commit_epoch).",
+    "source_date_epoch": 1796194197,
+    "source_date_epoch_provenance": "the time release 1.31.10-CE-ubuntu24.04-r2 was cut (2026-12-02T06:49:57Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6c42faed5ed3, dated 2026-11-19T16:56:13Z (source.commit_epoch).",
     "commit": "6c42faed5ed3b296074dfe59dea3d9312118702f",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1795107373

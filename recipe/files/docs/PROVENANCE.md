@@ -1,4 +1,4 @@
-# Provenance — NGINX (`1.31.10-CE-ubuntu24.04-r1`)
+# Provenance — NGINX (`1.31.10-CE-ubuntu24.04-r2`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-c`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795476145` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796194197` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/nginx:1.31.10-CE-ubuntu24.04-r1` — index digest `sha256:2a4601b2217c5518de97d0a8b93a8882024fdc26786dbf0a4dbc46f7b5a15155` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:750c231bf3d56a9fc7c90fa7e184d7d05a806809c3abcaf16f4c93a16bea959b` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/nginx:1.31.10-CE-ubuntu24.04-r2` — index digest `sha256:a6df38ba369831b7114fcb440027c649f00dd81c42c1e0e22eb4b42b404d488c` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:b70c30b6e4408c84bc1459b11d2a9295aa10cdd71a29b2b43b9bd299179e6c96` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nginx:1.31.10-CE-ubuntu24.04-r1`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nginx:1.31.10-CE-ubuntu24.04-r2`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-nginx-1.31.10-CE-ubuntu24.04-r1.trail.json`, published beside this archive and signed with the release key (`ReadyStack-nginx-1.31.10-CE-ubuntu24.04-r1.trail.json.sigstore`), and readable at https://readystack.dev/products/nginx/trail/1.31.10-CE-ubuntu24.04-r1.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-nginx-1.31.10-CE-ubuntu24.04-r2.trail.json`, published beside this archive and signed with the release key (`ReadyStack-nginx-1.31.10-CE-ubuntu24.04-r2.trail.json.sigstore`), and readable at https://readystack.dev/products/nginx/trail/1.31.10-CE-ubuntu24.04-r2.
 
